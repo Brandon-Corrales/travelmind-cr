@@ -1,28 +1,11 @@
 /**
- * config.js — Constantes y configuración global
- *
- * En LOCAL: carga api-key.local.js (gitignored) que define window.__GROQ_KEY
- *           y llama directo a Groq con esa llave.
- *
- * En VERCEL: no existe api-key.local.js, el browser llama a /api/groq
- *            (función serverless) que tiene la llave como variable de entorno.
- *            La llave NUNCA llega al browser en producción.
+ * config.js — Constantes y configuración global de TravelMind CR
  */
 
-const _isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-const _hasLocalKey = typeof window !== 'undefined' && !!window.__GROQ_KEY;
-
 const CONFIG = {
-  API_URL: (_isLocal && _hasLocalKey)
-    ? 'https://api.groq.com/openai/v1/chat/completions'
-    : '/api/groq',
-
-  API_KEY: window.__GROQ_KEY || '',
-
-  get DEMO_MODE() {
-    return _isLocal && !_hasLocalKey;
-  },
-
+  API_KEY:    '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',
+  DEMO_MODE:  false,
+  API_URL:    'https://api.groq.com/openai/v1/chat/completions',
   MODEL:      'llama-3.3-70b-versatile',
   MAX_TOKENS: 4096,
 

@@ -107,7 +107,7 @@ Reglas para las actividades:
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        ...(CONFIG.API_KEY ? { 'Authorization': `Bearer ${CONFIG.API_KEY}` } : {}),
+        'Authorization': `Bearer ${CONFIG.API_KEY}`,
       },
       body: JSON.stringify({
         model: CONFIG.MODEL,
@@ -242,7 +242,7 @@ async function generateItinerary() {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        ...(CONFIG.API_KEY ? { 'Authorization': `Bearer ${CONFIG.API_KEY}` } : {}),
+        'Authorization': `Bearer ${CONFIG.API_KEY}`,
       },
       body: JSON.stringify({
         model: CONFIG.MODEL,
