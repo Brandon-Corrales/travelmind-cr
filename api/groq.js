@@ -5,7 +5,7 @@
  * La llave se configura en: Vercel Dashboard → Settings → Environment Variables
  * como GROQ_API_KEY. Nunca llega al cliente.
  */
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
@@ -30,4 +30,4 @@ export default async function handler(req, res) {
   } catch (err) {
     return res.status(502).json({ error: 'Error conectando con Groq: ' + err.message });
   }
-}
+};
