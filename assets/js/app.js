@@ -189,35 +189,56 @@ function downloadItinerary() {
     doc.text(d.costo_dia, pageW - margin - 3, y + 4, { align: 'right' });
     y += 13;
 
-    // Actividades individualmente
-    if (Array.isArray(d.actividades)) {
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9);
-      doc.setTextColor(...C.textMid);
-      const actLines = doc.splitTextToSize(`Actividades: ${d.actividades.join(' · ')}`, cW - 6);
-      checkY(actLines.length * lineH + 3);
-      doc.text(actLines, margin + 3, y);
-      y += actLines.length * lineH + 2;
+    // Actividades — una por línea con prefijo →
+    if (Array.isArray(d.actividades) && d.actividades.length) {
+      checkY(6);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(...C.primary);
+      doc.text('Actividades:', margin + 3, y);
+      y += lineH;
+
+      d.actividades.forEach(act => {
+        const lines = doc.splitTextToSize(`→  ${act}`, cW - 10);
+        checkY(lines.length * lineH + 1);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.setTextColor(...C.textMid);
+        doc.text(lines, margin + 6, y);
+        y += lines.length * lineH + 1;
+      });
+      y += 2;
     }
 
+    // Campos con label en negrita y valor en normal
     const fields = [
-      { label: 'Transporte',  value: d.transporte },
-      { label: 'Hospedaje',   value: d.hospedaje },
-      { label: 'Gastronomia', value: d.gastronomia },
-      { label: 'Consejo',     value: d.consejo },
+      { label: 'Transporte',  icon: '🚌', value: d.transporte },
+      { label: 'Hospedaje',   icon: '🏨', value: d.hospedaje },
+      { label: 'Gastronomia', icon: '🍽',  value: d.gastronomia },
+      { label: 'Consejo',     icon: '💡', value: d.consejo },
     ];
 
     fields.forEach(({ label, value }) => {
       if (!value) return;
-      const lines = doc.splitTextToSize(`${label}: ${value}`, cW - 6);
-      checkY(lines.length * lineH + 2);
+      checkY(lineH * 3);
+
+      // Label en negrita
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(...C.dark);
+      doc.text(`${label}:`, margin + 3, y);
+
+      // Valor debajo en normal
+      const lines = doc.splitTextToSize(value, cW - 10);
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9);
+      doc.setFontSize(8.5);
       doc.setTextColor(...C.textMid);
-      doc.text(lines, margin + 3, y);
+      y += lineH;
+      checkY(lines.length * lineH + 2);
+      doc.text(lines, margin + 6, y);
       y += lines.length * lineH + 2;
     });
-    y += 5;
+    y += 6;
   });
 
   // Footer — siempre al fondo de la última página, nunca agrega hoja en blanco
