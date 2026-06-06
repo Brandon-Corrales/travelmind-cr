@@ -1,0 +1,6 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Configuración local con API key real (no subir al repo)
+assets/js/api-key.local.js
