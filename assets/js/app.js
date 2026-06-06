@@ -189,33 +189,13 @@ function downloadItinerary() {
     doc.text(d.costo_dia, pageW - margin - 3, y + 4, { align: 'right' });
     y += 13;
 
-    // Actividades — una por línea con prefijo →
-    if (Array.isArray(d.actividades) && d.actividades.length) {
-      checkY(6);
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(8.5);
-      doc.setTextColor(...C.primary);
-      doc.text('Actividades:', margin + 3, y);
-      y += lineH;
-
-      d.actividades.forEach(act => {
-        const lines = doc.splitTextToSize(`→  ${act}`, cW - 10);
-        checkY(lines.length * lineH + 1);
-        doc.setFont('helvetica', 'normal');
-        doc.setFontSize(8.5);
-        doc.setTextColor(...C.textMid);
-        doc.text(lines, margin + 6, y);
-        y += lines.length * lineH + 1;
-      });
-      y += 2;
-    }
-
-    // Campos con label en negrita y valor en normal
+    // Todos los campos del día con el mismo estilo
     const fields = [
-      { label: 'Transporte',  icon: '🚌', value: d.transporte },
-      { label: 'Hospedaje',   icon: '🏨', value: d.hospedaje },
-      { label: 'Gastronomia', icon: '🍽',  value: d.gastronomia },
-      { label: 'Consejo',     icon: '💡', value: d.consejo },
+      { label: 'Actividades', value: Array.isArray(d.actividades) ? d.actividades.join('\n') : d.actividades },
+      { label: 'Transporte',  value: d.transporte },
+      { label: 'Hospedaje',   value: d.hospedaje },
+      { label: 'Gastronomia', value: d.gastronomia },
+      { label: 'Consejo',     value: d.consejo },
     ];
 
     fields.forEach(({ label, value }) => {
@@ -227,16 +207,17 @@ function downloadItinerary() {
       doc.setFontSize(8.5);
       doc.setTextColor(...C.dark);
       doc.text(`${label}:`, margin + 3, y);
+      y += lineH;
 
-      // Valor debajo en normal
-      const lines = doc.splitTextToSize(value, cW - 10);
+      // Valor: respeta saltos de línea y luego aplica wrap
+      const rawLines = value.split('\n');
+      const lines = rawLines.flatMap(l => doc.splitTextToSize(l, cW - 10));
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8.5);
       doc.setTextColor(...C.textMid);
-      y += lineH;
       checkY(lines.length * lineH + 2);
       doc.text(lines, margin + 6, y);
-      y += lines.length * lineH + 2;
+      y += lines.length * lineH + 3;
     });
     y += 6;
   });
